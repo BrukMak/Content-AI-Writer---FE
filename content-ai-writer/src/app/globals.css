@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom styles for react-diff-view */
+.diff-container {
+  background-color: #111827;
+}
+
+.diff-container .diff-gutter {
+  background-color: #1f2937;
+  color: #9ca3af;
+  border-right: 1px solid #374151;
+}
+
+.diff-container .diff-gutter-normal {
+  background-color: #1f2937;
+}
+
+.diff-container .diff-gutter-add {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #22c55e;
+}
+
+.diff-container .diff-gutter-delete {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.diff-container .diff-code {
+  background-color: #111827;
+  color: #e5e7eb;
+  border: none;
+}
+
+.diff-container .diff-code-normal {
+  background-color: #111827;
+}
+
+.diff-container .diff-code-add {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #d1fae5;
+}
+
+.diff-container .diff-code-delete {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #fee2e2;
+}
+
+.diff-container .diff-line {
+  border-bottom: 1px solid #374151;
+}
+
+.diff-container .diff-line:hover {
+  background-color: rgba(55, 65, 81, 0.3);
+}
+
+/* Ensure proper spacing and layout */
+.diff-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.diff-container td {
+  padding: 0.25rem 0.5rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Inconsolata, "Liberation Mono", "Consolas", monospace;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Inline highlighting improvements */
+.inline-highlight-removed {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.inline-highlight-added {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+/* Custom markdown styling for dark theme */
+.markdown-content h1 {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  margin-top: 1.5rem;
+}
+
+.markdown-content h2 {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.markdown-content h3 {
+  color: #ffffff;
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.markdown-content p {
+  color: #e5e7eb;
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.markdown-content strong {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.markdown-content em {
+  color: #f3f4f6;
+  font-style: italic;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  color: #e5e7eb;
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+}
+
+.markdown-content li {
+  color: #e5e7eb;
+  margin-bottom: 0.25rem;
+}
+
+.markdown-content blockquote {
+  border-left: 4px solid #a855f7;
+  padding-left: 1rem;
+  font-style: italic;
+  color: #d1d5db;
+  margin: 1rem 0;
+}
+
+.markdown-content code {
+  background-color: #1f2937;
+  color: #22c55e;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.875rem;
+}
+
+.markdown-content pre {
+  background-color: #1f2937;
+  color: #22c55e;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.875rem;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content a {
+  color: #60a5fa;
+  text-decoration: underline;
+}
+
+.markdown-content a:hover {
+  color: #93c5fd;
+}
+
+/* Advanced text comparison highlighting styles */
+.removed-word {
+  background-color: rgba(239, 68, 68, 0.3);
+  padding: 0 2px;
+  border-radius: 2px;
+  text-decoration: line-through;
+  text-decoration-color: rgba(239, 68, 68, 0.5);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.added-word {
+  background-color: rgba(34, 197, 94, 0.3);
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 500;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
